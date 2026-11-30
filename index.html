@@ -89,7 +89,7 @@
           <div class="mini-row"><b>Conversations</b><span>One-to-one and groups</span></div><div class="mini-row"><b>Group polls</b><span>Make decisions together</span></div><div class="mini-row"><b>Saved messages</b><span>Keep useful things close</span></div><div class="mini-row"><b>Voice messages</b><span>Say it your way</span></div></div>
       </div>
     </section>
-    <section class="download" id="download"><div class="wrap"><div class="download-panel"><div class="kicker">Ready when you are</div><h2>Make room for better chats.</h2><p>Reams is a desktop messaging app. The public installer link will be published here when it is ready.</p><span class="btn btn-primary" aria-disabled="true" style="opacity:.75;cursor:default">Desktop download coming soon</span><small class="download-hint">The app is desktop-first · Public download link coming soon</small></div></div></section>
+    <section class="download" id="download"><div class="wrap"><div class="download-panel"><div class="kicker">Ready when you are</div><h2>Make room for better chats.</h2><p>Download the latest version of Reams for Windows. This page checks GitHub Releases automatically, so the link stays up to date.</p><a class="btn btn-primary" id="downloadButton" href="https://github.com/emr09-cmd/reams/releases/latest" target="_blank" rel="noopener">Loading latest release… <span>↓</span></a><small class="download-hint" id="releaseStatus" aria-live="polite">Checking for the latest Windows installer…</small></div></div></section>
   </main>
   <footer><div class="wrap footer-inner"><a class="footer-brand" href="#"><span class="brand-mark">R</span> Reams</a><span>© <span id="year"></span> Reams. All rights reserved.</span><span>Conversations, together.</span></div></footer>
   <script>
@@ -98,6 +98,38 @@
     menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰';});
     navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
     document.getElementById('year').textContent=new Date().getFullYear();
+
+    // Load the newest stable Reams release and its MSI installer from GitHub.
+    (async function loadLatestRelease() {
+      const button = document.getElementById('downloadButton');
+      const status = document.getElementById('releaseStatus');
+      const releasesPage = 'https://github.com/emr09-cmd/reams/releases/latest';
+
+      try {
+        const response = await fetch('https://api.github.com/repos/emr09-cmd/reams/releases/latest', {
+          headers: { 'Accept': 'application/vnd.github+json' },
+          cache: 'no-store'
+        });
+        if (!response.ok) throw new Error('GitHub release lookup failed');
+
+        const release = await response.json();
+        const installer = (release.assets || []).find(asset =>
+          /^Reams-Setup-.*\\.msi$/i.test(asset.name)
+        );
+
+        if (!installer || !installer.browser_download_url) {
+          throw new Error('No MSI installer found in the latest release');
+        }
+
+        button.href = installer.browser_download_url;
+        button.textContent = 'Download Reams ' + (release.name || release.tag_name) + ' (.msi) ↓';
+        status.textContent = 'Latest stable release · ' + installer.name;
+      } catch (error) {
+        button.href = releasesPage;
+        button.textContent = 'View Reams releases ↗';
+        status.textContent = 'Could not load the installer automatically. Choose the latest release on GitHub.';
+      }
+    })();
   </script>
   <script>
     // Remove the Netlify promotional badge, including if Netlify injects it later.
