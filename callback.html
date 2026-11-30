@@ -38,11 +38,41 @@
       <div><span>User ID</span><b id="accountId"></b></div>
     </div>
     <div class="actions">
-      <a class="btn" href="https://github.com/emr09-cmd/reams/releases/latest">Get Reams</a>
+      <a class="btn" id="getReamsButton" href="https://github.com/emr09-cmd/reams/releases/latest" target="_blank" rel="noopener">Loading latest Reams…</a>
       <a class="btn secondary" href="/">Back to website</a>
     </div>
   </main>
   <script>
+
+    // Resolve the latest stable MSI installer, just like the homepage download button.
+    (async function loadLatestReamsDownload() {
+      const button = document.getElementById('getReamsButton');
+      const releasesPage = 'https://github.com/emr09-cmd/reams/releases/latest';
+
+      try {
+        const response = await fetch('https://api.github.com/repos/emr09-cmd/reams/releases/latest', {
+          headers: { 'Accept': 'application/vnd.github+json' },
+          cache: 'no-store'
+        });
+        if (!response.ok) throw new Error('GitHub release lookup failed');
+
+        const release = await response.json();
+        const installer = (release.assets || []).find(asset =>
+          /^Reams-Setup-.*\.msi$/i.test(asset.name)
+        );
+
+        if (!installer || !installer.browser_download_url) {
+          throw new Error('No MSI installer found in the latest release');
+        }
+
+        button.href = installer.browser_download_url;
+        button.textContent = 'Get Reams ' + (release.name || release.tag_name) + ' (.msi) ↓';
+      } catch (error) {
+        button.href = releasesPage;
+        button.textContent = 'Get Reams · View releases ↗';
+      }
+    })();
+
     (async function verifyInosSignIn() {
       const params = new URLSearchParams(window.location.search);
       const token = params.get('token');
