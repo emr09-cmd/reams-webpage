@@ -32,7 +32,7 @@
     <div class="wrap" style="display:flex;align-items:center;justify-content:space-between">
       <a class="brand" href="#" aria-label="Reams home"><span class="brand-mark">R</span>reams</a>
       <nav class="nav-links" id="navLinks"><a href="#features">Features</a><a href="#built-for-groups">For your people</a><a href="#download">Get Reams</a></nav>
-      <a class="nav-cta" href="#download">Get Reams <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" id="navDownloadButton" href="#download">Get Reams <span aria-hidden="true">↗</span></a>
       <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     </div>
   </header>
@@ -123,6 +123,7 @@
     // Load the newest stable Reams release and its MSI installer from GitHub.
     (async function loadLatestRelease() {
       const button = document.getElementById('downloadButton');
+      const navButton = document.getElementById('navDownloadButton');
       const status = document.getElementById('releaseStatus');
       const releasesPage = 'https://github.com/emr09-cmd/reams/releases/latest';
 
@@ -143,10 +144,12 @@
         }
 
         button.href = installer.browser_download_url;
+        if (navButton) navButton.href = installer.browser_download_url;
         button.textContent = 'Download Reams ' + (release.name || release.tag_name) + ' (.msi) ↓';
         status.textContent = 'Latest stable release · ' + installer.name;
       } catch (error) {
         button.href = releasesPage;
+        if (navButton) navButton.href = releasesPage;
         button.textContent = 'View Reams releases ↗';
         status.textContent = 'Could not load the installer automatically. Choose the latest release on GitHub.';
       }
