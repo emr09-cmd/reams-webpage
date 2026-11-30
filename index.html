@@ -114,7 +114,7 @@
 
         const release = await response.json();
         const installer = (release.assets || []).find(asset =>
-          /^Reams-Setup-.*\\.msi$/i.test(asset.name)
+          /^Reams-Setup-.*\.msi$/i.test(asset.name)
         );
 
         if (!installer || !installer.browser_download_url) {
