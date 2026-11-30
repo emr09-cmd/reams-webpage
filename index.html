@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f1f1f">
+  <meta name="description" content="Reams is a desktop messaging app for conversations, groups and the people you want to stay connected with.">
+  <title>Reams — Conversations, together</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#1f1f1f;--panel:#292929;--panel2:#303030;--hover:#3d3d3d;--line:#3d3d3d;--text:#fff;--muted:#b9b9c0;--accent:#7779c7;--accent2:#6264a7;--green:#92c353;--font:'DM Sans',system-ui,sans-serif;--display:'Space Grotesk',var(--font)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07);position:sticky;top:0;background:rgba(31,31,31,.88);backdrop-filter:blur(18px);z-index:20}.brand{display:flex;align-items:center;gap:11px;font:700 22px var(--display);letter-spacing:-.7px}.brand-mark{height:34px;width:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#8587d8,#55579e);box-shadow:0 5px 20px #6264a733;font:700 21px var(--display)}.nav-links{display:flex;align-items:center;gap:32px;color:#c9c9cf;font-size:14px}.nav-links a:hover{color:white}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 19px;border-radius:8px;font-size:14px;font-weight:700;transition:.2s;border:1px solid transparent}.nav-cta,.btn-primary{background:var(--accent2);color:white;box-shadow:0 7px 22px #6264a72b}.nav-cta:hover,.btn-primary:hover{background:#7779c7;transform:translateY(-2px)}.btn-secondary{border-color:#55555f;background:#292929;color:#f4f4f6}.btn-secondary:hover{background:#3a3a43;border-color:#7779c7}.menu{display:none;background:none;border:0;color:white;font-size:25px}
+    .hero{padding:90px 0 84px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:650px;height:520px;right:-170px;top:-170px;background:radial-gradient(ellipse,#6264a72b 0%,transparent 68%);pointer-events:none}.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center;position:relative}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c7c7e9;background:#6264a71c;border:1px solid #7779c744;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;letter-spacing:.3px}.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #92c35388}.hero h1{font:700 clamp(46px,6vw,72px)/1.02 var(--display);letter-spacing:-3.8px;margin:24px 0 20px;max-width:620px}.hero h1 span{color:#9294e3}.hero-copy{font-size:17px;line-height:1.75;color:#bdbdc5;max-width:490px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.hero-note{font-size:12px;color:#888892;margin-top:17px}.hero-note span{color:#bfc0ee}
+    .app-window{background:#242424;border:1px solid #494949;border-radius:14px;box-shadow:0 32px 90px #0008;overflow:hidden;transform:perspective(1200px) rotateY(-5deg) rotateX(2deg)}.window-top{height:38px;background:#292929;border-bottom:1px solid #414141;display:flex;align-items:center;padding:0 14px;gap:7px}.window-top i{width:8px;height:8px;border-radius:50%;background:#56565b}.window-top span{font-size:11px;color:#92929a;margin-left:8px}.window-body{height:340px;display:grid;grid-template-columns:48px 145px 1fr}.rail{background:#292929;border-right:1px solid #3c3c3c;display:flex;align-items:center;flex-direction:column;gap:14px;padding-top:16px}.rail-logo{width:27px;height:27px;border-radius:8px;background:#6264a7;display:grid;place-items:center;font-weight:800}.rail-icon{color:#96969e;font-size:15px}.rail-icon.active{color:#fff;background:#3b3a39;border-radius:7px;padding:6px}.chat-list{background:#292929;border-right:1px solid #3c3c3c;padding:15px 10px}.chat-list strong{font-size:13px}.fake-search{background:#3b3a39;color:#92929a;font-size:9px;padding:7px;border-radius:4px;margin:12px 0}.chat-person{display:flex;gap:8px;align-items:center;padding:9px 5px;border-radius:5px}.chat-person.selected{background:#3b3a39}.face{height:25px;width:25px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:700;background:#686bb5}.face.green{background:#557d68}.face.orange{background:#a66e4b}.person-lines{flex:1}.person-lines b{font-size:9px;display:block}.person-lines small{font-size:8px;color:#aaa}.conversation{padding:15px 17px;position:relative}.conv-head{display:flex;align-items:center;gap:8px;border-bottom:1px solid #414141;padding-bottom:12px;font-size:11px;font-weight:700}.online{width:7px;height:7px;border-radius:50%;background:var(--green)}.day{text-align:center;color:#888;font-size:8px;margin:15px}.msg{display:flex;gap:7px;margin:12px 0;align-items:flex-start}.msg .face{width:22px;height:22px;font-size:8px}.bubble b{font-size:9px}.bubble p{font-size:9px;color:#d4d4d8;margin:3px 0 0;line-height:1.5}.bubble{background:#303030;border:1px solid #414141;border-radius:7px;padding:7px 9px;max-width:220px}.bubble.own{border-color:#57598d;background:#33334a}.reaction{display:inline-block;background:#41415e;border-radius:8px;padding:3px 5px;font-size:9px;margin-top:5px}.compose{position:absolute;bottom:15px;left:17px;right:17px;border:1px solid #4a4a4a;background:#303030;border-radius:6px;padding:10px;color:#85858c;font-size:9px}
+    .trust{border-top:1px solid #343434;border-bottom:1px solid #343434;padding:23px 0}.trust-inner{display:flex;justify-content:center;align-items:center;gap:38px;flex-wrap:wrap;color:#a6a6ae;font-size:12px}.trust strong{color:#ddd;font-size:13px}.trust-item{display:flex;gap:8px;align-items:center}
+    section{padding:90px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 42px}.kicker{color:#a7a8e8;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px}.section-head h2{font:700 clamp(32px,4vw,46px)/1.12 var(--display);letter-spacing:-1.8px;margin:13px 0}.section-head p{color:#aaaab3;line-height:1.7;font-size:15px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{padding:25px;background:linear-gradient(145deg,#2c2c2c,#252525);border:1px solid #3c3c3c;border-radius:12px;min-height:190px;transition:.2s}.feature:hover{transform:translateY(-4px);border-color:#6264a7}.feature-icon{height:40px;width:40px;border-radius:10px;display:grid;place-items:center;background:#6264a72b;color:#b8b9ff;font-size:19px;margin-bottom:20px}.feature h3{font-size:16px;margin:0 0 9px}.feature p{font-size:13px;color:#aaaab3;line-height:1.65;margin:0}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.split h2{font:700 clamp(34px,4vw,48px)/1.1 var(--display);letter-spacing:-2px;margin:14px 0}.split p{color:#b4b4bd;line-height:1.75;font-size:15px}.checks{display:grid;gap:13px;margin:24px 0 28px}.check{display:flex;gap:11px;align-items:center;color:#e3e3e7;font-size:14px}.check i{font-style:normal;color:#a6a8f0;background:#6264a72b;border-radius:50%;width:21px;height:21px;display:grid;place-items:center;font-size:12px}.mini-card{border:1px solid #414141;background:#292929;border-radius:14px;padding:24px;box-shadow:0 24px 65px #0004}.mini-card-head{display:flex;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid #414141}.mini-logo{height:42px;width:42px;border-radius:12px;background:#6264a7;display:grid;place-items:center;font:700 23px var(--display)}.mini-card-head b{font-size:15px}.mini-card-head small{display:block;color:#9e9ea6;font-size:12px;margin-top:3px}.pill{margin-left:auto;background:#263d2c;color:#a7d6a8;border-radius:20px;padding:6px 10px;font-size:10px}.mini-row{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #3b3b3b;font-size:12px}.mini-row span{color:#a5a5ae}.mini-row:last-child{border:0}
+    .download{padding:0 0 95px}.download-panel{background:radial-gradient(ellipse at 85% 20%,#7779c72e,transparent 42%),#292929;border:1px solid #494949;border-radius:16px;padding:52px;text-align:center}.download-panel h2{font:700 clamp(32px,4vw,45px) var(--display);letter-spacing:-1.7px;margin:0 0 12px}.download-panel p{color:#b5b5bd;max-width:540px;margin:0 auto 25px;line-height:1.7;font-size:14px}.download-panel .btn{min-width:170px}.download-hint{display:block;color:#85858d;font-size:11px;margin-top:15px}
+    footer{border-top:1px solid #393939;padding:27px 0;color:#92929a;font-size:12px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.footer-brand{display:flex;align-items:center;gap:9px;color:#e9e9ed;font-weight:700}.footer-brand .brand-mark{height:25px;width:25px;border-radius:7px;font-size:15px}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:48px}.hero{padding-top:70px}.hero-copy{max-width:620px}.app-window{max-width:650px;width:100%;margin:auto;transform:none}.split{gap:35px}.features{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.wrap{width:min(100% - 32px,1160px)}.nav{height:66px}.nav-links{display:none;position:absolute;top:65px;left:0;right:0;background:#292929;padding:20px 24px;border-bottom:1px solid #444;flex-direction:column;align-items:flex-start;gap:20px}.nav-links.open{display:flex}.nav-cta{display:none}.menu{display:block}.hero{padding:62px 0 55px}.hero h1{letter-spacing:-2.5px;font-size:49px}.hero-copy{font-size:15px}.hero-actions .btn{flex:1}.window-body{grid-template-columns:38px 112px 1fr;height:300px}.chat-list{padding:12px 7px}.conversation{padding:12px 9px}.compose{left:9px;right:9px}.bubble{max-width:160px}.trust-inner{gap:16px}.trust-item{font-size:11px}section{padding:68px 0}.features{grid-template-columns:1fr}.feature{min-height:0}.split{grid-template-columns:1fr}.download-panel{padding:36px 20px}.download-panel .btn{width:100%}.footer-inner{justify-content:center;text-align:center}.section-head h2{letter-spacing:-1px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between">
+      <a class="brand" href="#" aria-label="Reams home"><span class="brand-mark">R</span>reams</a>
+      <nav class="nav-links" id="navLinks"><a href="#features">Features</a><a href="#built-for-groups">For your people</a><a href="#download">Get Reams</a></nav>
+      <a class="nav-cta" href="#download">Get Reams <span aria-hidden="true">↗</span></a>
+      <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><i></i> YOUR SPACE TO CONNECT</div>
+          <h1>Good chats.<br><span>Better together.</span></h1>
+          <p class="hero-copy">A place for your conversations, your groups and your people. Reams brings everyday messaging together in one focused desktop app.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#download">Explore Reams <span>→</span></a><a class="btn btn-secondary" href="#features">See what you can do</a></div>
+          <p class="hero-note"><span>●</span> Built for desktop · Made for real conversations</p>
+        </div>
+        <div class="app-window" aria-label="Illustration of the Reams messaging interface">
+          <div class="window-top"><i></i><i></i><i></i><span>Reams</span></div>
+          <div class="window-body">
+            <div class="rail"><div class="rail-logo">R</div><div class="rail-icon active">▣</div><div class="rail-icon">♧</div><div class="rail-icon">▤</div><div style="margin-top:auto;margin-bottom:14px" class="rail-icon">●</div></div>
+            <div class="chat-list"><strong>Chat</strong><div class="fake-search">⌕ &nbsp; Search chats</div>
+              <div class="chat-person selected"><div class="face">J</div><div class="person-lines"><b>Jordan</b><small>See you there!</small></div></div>
+              <div class="chat-person"><div class="face green">G</div><div class="person-lines"><b>Weekend crew</b><small>Alex: sounds good</small></div></div>
+              <div class="chat-person"><div class="face orange">M</div><div class="person-lines"><b>Maya</b><small>Sent a photo</small></div></div>
+              <div class="chat-person"><div class="face" style="background:#8c689e">S</div><div class="person-lines"><b>Study group</b><small>Poll · 4 votes</small></div></div>
+            </div>
+            <div class="conversation"><div class="conv-head"><span class="face">J</span> Jordan <span class="online"></span></div><div class="day">TODAY</div>
+              <div class="msg"><div class="face">J</div><div class="bubble"><b>Jordan</b><p>Are we still meeting later?</p></div></div>
+              <div class="msg" style="justify-content:flex-end"><div class="bubble own"><b>You</b><p>Yep! I'll send the details in the group.</p><span class="reaction">♥ 2</span></div></div>
+              <div class="msg"><div class="face">J</div><div class="bubble"><b>Jordan</b><p>Perfect, see you then 👋</p></div></div>
+              <div class="compose">Message Jordan…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="trust"><div class="wrap trust-inner"><strong>Everything you need to keep a conversation going</strong><div class="trust-item">✦ Private chats</div><div class="trust-item">▦ Group conversations</div><div class="trust-item">◉ Voice messages</div></div></div>
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Made for conversations</div><h2>More than just messages.</h2><p>From quick reactions to group decisions, Reams gives your conversations a few more ways to come alive.</p></div>
+        <div class="features">
+          <article class="feature"><div class="feature-icon">☺</div><h3>React and respond</h3><p>React to messages with emoji and keep the conversation moving without sending another message.</p></article>
+          <article class="feature"><div class="feature-icon">▣</div><h3>Groups that get things done</h3><p>Bring people together in group chats and use polls to make decisions as a team.</p></article>
+          <article class="feature"><div class="feature-icon">♫</div><h3>Voice messages</h3><p>Record and play voice messages when typing isn't the easiest way to say it.</p></article>
+          <article class="feature"><div class="feature-icon">↗</div><h3>Share the moment</h3><p>Forward messages, reply with context and keep important conversations connected.</p></article>
+          <article class="feature"><div class="feature-icon">⌑</div><h3>Keep what matters</h3><p>Pin important messages and save things you want to find again later.</p></article>
+          <article class="feature"><div class="feature-icon">Aa</div><h3>Make it yours</h3><p>Use rich-text formatting to give your messages a little more clarity and personality.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="built-for-groups" style="background:#242424;border-top:1px solid #343434;border-bottom:1px solid #343434">
+      <div class="wrap split">
+        <div><div class="kicker">Bring your people</div><h2>Your group chat deserves a home.</h2><p>Whether it's friends, classmates or a project group, Reams gives everyone a shared place to talk and stay in the loop.</p>
+          <div class="checks"><div class="check"><i>✓</i> Start one-to-one and group conversations</div><div class="check"><i>✓</i> Invite people to join your groups</div><div class="check"><i>✓</i> Sign in with Microsoft or Inos Identity</div></div>
+          <a class="btn btn-secondary" href="#download">Discover Reams <span>→</span></a>
+        </div>
+        <div class="mini-card"><div class="mini-card-head"><div class="mini-logo">R</div><div><b>Your Reams space</b><small>A little more connected</small></div><span class="pill">● Online</span></div>
+          <div class="mini-row"><b>Conversations</b><span>One-to-one and groups</span></div><div class="mini-row"><b>Group polls</b><span>Make decisions together</span></div><div class="mini-row"><b>Saved messages</b><span>Keep useful things close</span></div><div class="mini-row"><b>Voice messages</b><span>Say it your way</span></div></div>
+      </div>
+    </section>
+    <section class="download" id="download"><div class="wrap"><div class="download-panel"><div class="kicker">Ready when you are</div><h2>Make room for better chats.</h2><p>Reams is a desktop messaging app. The download link will be added here once the public installer is ready.</p><a class="btn btn-primary" href="mailto:hello@reams.app?subject=Reams%20download">Ask about Reams <span>↗</span></a><small class="download-hint">Desktop app · Windows availability details coming soon</small></div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="footer-brand" href="#"><span class="brand-mark">R</span> Reams</a><span>© <span id="year"></span> Reams. All rights reserved.</span><span>Conversations, together.</span></div></footer>
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰';});
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
