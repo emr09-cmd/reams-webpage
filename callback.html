@@ -127,10 +127,10 @@
         sessionStorage.setItem('inos_user_id', account.user_id);
         sessionStorage.setItem('inos_email', account.email);
 
-        heading.textContent = 'You’re signed in!';
-        description.textContent = 'Your Inos Identity account exists and its access token was successfully verified.';
+        heading.textContent = 'Your Inos Identity account is verified!';
+        description.textContent = 'Your Inos Identity account exists and its access token is valid. You can now use this account to sign in inside the Reams desktop app.';
         status.className = 'status success';
-        status.textContent = 'Inos Identity account verified successfully.';
+        status.textContent = 'Inos Identity verified. Reams sign-in happens in the desktop app.';
         document.getElementById('accountEmail').textContent = account.email;
         document.getElementById('accountName').textContent = account.full_name || 'Not provided';
         document.getElementById('accountId').textContent = account.user_id;
