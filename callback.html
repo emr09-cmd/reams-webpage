@@ -140,5 +140,22 @@
       }
     })();
   </script>
+  <script>
+    // Remove the Netlify promotional badge, including if Netlify injects it later.
+    (function () {
+      function removeNetlifyBadge() {
+        const badge = document.getElementById('nl-badge-frame');
+        if (badge) badge.remove();
+      }
+
+      removeNetlifyBadge();
+
+      const observer = new MutationObserver(removeNetlifyBadge);
+      observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true
+      });
+    })();
+  </script>
 </body>
 </html>
